@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CrossCam — Your Walking Safety Net</title>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --text: #f5f5f5;
+      --muted: #888;
+      --accent: #ff3b30;
+      --accent-glow: rgba(255, 59, 48, 0.15);
+      --green: #34c759;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 80px 0 48px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--accent-glow);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent), #ff6b5b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Problem */
+    .problem {
+      padding: 48px 0;
+    }
+
+    .problem h2 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .problem p {
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .problem p strong {
+      color: var(--text);
+    }
+
+    .stat-row {
+      display: flex;
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .stat {
+      flex: 1;
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .stat .number {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stat .label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* How it works */
+    .how {
+      padding: 48px 0;
+    }
+
+    .how h2 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--green);
+      margin-bottom: 28px;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      background: var(--accent-glow);
+      color: var(--accent);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .step-text h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .step-text p {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    /* CTA */
+    .cta {
+      text-align: center;
+      padding: 56px 0 80px;
+    }
+
+    .cta h2 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      font-size: 17px;
+      font-weight: 600;
+      padding: 16px 40px;
+      border-radius: 14px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(255, 59, 48, 0.3);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 24px 0 48px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 56px 0 36px; }
+      .hero h1 { font-size: 36px; }
+      .hero p { font-size: 17px; }
+      .stat-row { flex-direction: column; gap: 12px; }
+      .stat .number { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <section class="hero">
+      <div class="hero-badge">Beta — iOS</div>
+      <h1>Cross the street.<br><span>Capture the proof.</span></h1>
+      <p>CrossCam is an always-on pedestrian dashcam that saves the last 60 seconds — so you don't have to remember to hit record.</p>
+    </section>
+
+    <section class="problem">
+      <h2>The Problem</h2>
+      <p>Every year, thousands of pedestrians are hit by cars in U.S. cities. <strong>When it happens, there's rarely any footage.</strong></p>
+      <p>Drivers have dashcams. Pedestrians have nothing. By the time you think to record, the moment is already gone.</p>
+      <div class="stat-row">
+        <div class="stat">
+          <div class="number">7,500+</div>
+          <div class="label">Pedestrian deaths per year (US)</div>
+        </div>
+        <div class="stat">
+          <div class="number">60s</div>
+          <div class="label">Lookback buffer</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how">
+      <h2>How It Works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">
+            <h3>Open CrossCam and walk</h3>
+            <p>The app silently buffers video in the background. Nothing is saved to your phone yet.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">
+            <h3>Something happens — tap Record</h3>
+            <p>One tap from the lock screen Live Activity. CrossCam saves the last 60 seconds plus everything going forward.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">
+            <h3>GPS-tagged, saved to Camera Roll</h3>
+            <p>Your clip is timestamped, geotagged, and exported. Ready to share with police, insurance, or city officials.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2>Join the Beta</h2>
+      <p>CrossCam is in early TestFlight. Help us make walking safer.</p>
+      <a href="#" class="cta-button">Download on TestFlight</a>
+    </section>
+
+    <div class="footer">
+      Built by Randhir Vieira &middot; CrossCam &copy; 2025
+    </div>
+
+  </div>
+
+</body>
+</html>
