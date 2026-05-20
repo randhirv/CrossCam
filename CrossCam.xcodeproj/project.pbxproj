@@ -1,0 +1,699 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		12A34722C4DB5976CB4116A4 /* ClipRecordTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6B059129DAFE9CBFD405478 /* ClipRecordTests.swift */; };
+		12F2D95BDC0C251517DECAAD /* CrossCamUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D35B776A274C50077E148CB7 /* CrossCamUITests.swift */; };
+		19D241D22B226B792AACAEAC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0A4CC60184A4E4B76CE01282 /* Assets.xcassets */; };
+		22E6A6E6AA00D4CD1F3E81AF /* LogListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE62B64EAB452A21C84ACF35 /* LogListView.swift */; };
+		348C9FD023A86E96321B20C0 /* SegmentManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28D0516030500E7943869A3A /* SegmentManager.swift */; };
+		4BAA569C9FD5B18D741CA5FD /* LogMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D625D120A4AB867B962BE39A /* LogMapView.swift */; };
+		4D0A0DAB1CB72DEFD2686455 /* SegmentManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11BE0B8EE284B5E6B3DB284C /* SegmentManagerTests.swift */; };
+		4E9CC824D8C669916A312B1F /* LogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C02FF35F53BB85E8A1478951 /* LogView.swift */; };
+		62E924126DD1C4AFB17FCA5F /* RecordingActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0125C2B9B2736E8A45F4BC9C /* RecordingActivity.swift */; };
+		7375569E2938809A2B436552 /* MainRecordingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EDD94C7E4884F0E7FF40B28 /* MainRecordingView.swift */; };
+		7CDD26546300DE9929C40D9D /* RecordingActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0125C2B9B2736E8A45F4BC9C /* RecordingActivity.swift */; };
+		83F9FA5E884DABAFDBBA8E33 /* RecordingEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 737FEEBF2B6A007D57E201FD /* RecordingEngine.swift */; };
+		88CF09ED6957D9106B2D5F1C /* CrossCamApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F629D9339E03DB27522D184 /* CrossCamApp.swift */; };
+		8C800EE7EC524822F6C7713F /* RecordButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 002987819764A60DD52463D8 /* RecordButtonView.swift */; };
+		8E2ED73BB0DC2B3876483DCB /* ClipRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A970E69D0FA5063981579D2A /* ClipRecord.swift */; };
+		8EF595B31B933A5D85C907D6 /* CrossCamWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28C5D09F5D9AEAF1176210CF /* CrossCamWidgetBundle.swift */; };
+		B321E88B4C572774EACF1FCA /* CrossCamWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1A9F17B703E006029E0950E7 /* CrossCamWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		BF077B2AA9ACB180CFDBC191 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED3593CD35B0133EF6394CA1 /* ContentView.swift */; };
+		D011DAFD3DD77DBDE430372F /* RecordingLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 567958B283E4287FB75D1425 /* RecordingLiveActivity.swift */; };
+		E2B19A722819E0750B6E6715 /* CameraPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98D74EB83AD35541F49E7EA0 /* CameraPreviewView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		57AA4F81C2EF5AB614AF83CA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DEC43F7ED007FD5E8061ADEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 336415AF8A8BB7F18051F5BC;
+			remoteInfo = CrossCamWidgets;
+		};
+		6585EFB2E7A42DBA4608864F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DEC43F7ED007FD5E8061ADEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 637FE244269EFE6032652EE6;
+			remoteInfo = CrossCam;
+		};
+		91827A3E3241E693E544F12D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DEC43F7ED007FD5E8061ADEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 637FE244269EFE6032652EE6;
+			remoteInfo = CrossCam;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		6EAAAA19D01A0BBF2FD42B1B /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B321E88B4C572774EACF1FCA /* CrossCamWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		002987819764A60DD52463D8 /* RecordButtonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordButtonView.swift; sourceTree = "<group>"; };
+		0125C2B9B2736E8A45F4BC9C /* RecordingActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingActivity.swift; sourceTree = "<group>"; };
+		0A4CC60184A4E4B76CE01282 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0ECCDD718FC656529918E648 /* CrossCam.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CrossCam.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		11BE0B8EE284B5E6B3DB284C /* SegmentManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SegmentManagerTests.swift; sourceTree = "<group>"; };
+		1A9F17B703E006029E0950E7 /* CrossCamWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = CrossCamWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		28C5D09F5D9AEAF1176210CF /* CrossCamWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrossCamWidgetBundle.swift; sourceTree = "<group>"; };
+		28D0516030500E7943869A3A /* SegmentManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SegmentManager.swift; sourceTree = "<group>"; };
+		567958B283E4287FB75D1425 /* RecordingLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingLiveActivity.swift; sourceTree = "<group>"; };
+		5EDD94C7E4884F0E7FF40B28 /* MainRecordingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainRecordingView.swift; sourceTree = "<group>"; };
+		737FEEBF2B6A007D57E201FD /* RecordingEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingEngine.swift; sourceTree = "<group>"; };
+		8F629D9339E03DB27522D184 /* CrossCamApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrossCamApp.swift; sourceTree = "<group>"; };
+		98D74EB83AD35541F49E7EA0 /* CameraPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreviewView.swift; sourceTree = "<group>"; };
+		9F0D0B18C055FD916D54A865 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		A6DE16BEB058315BD91A437C /* CrossCamTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CrossCamTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A970E69D0FA5063981579D2A /* ClipRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipRecord.swift; sourceTree = "<group>"; };
+		AE62B64EAB452A21C84ACF35 /* LogListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogListView.swift; sourceTree = "<group>"; };
+		C02FF35F53BB85E8A1478951 /* LogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogView.swift; sourceTree = "<group>"; };
+		CBAB297E9DF19425B01C47AA /* CrossCamWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CrossCamWidgets.entitlements; sourceTree = "<group>"; };
+		D1FE59F6CB141CD5335D6DB7 /* CrossCamUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CrossCamUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D35B776A274C50077E148CB7 /* CrossCamUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrossCamUITests.swift; sourceTree = "<group>"; };
+		D625D120A4AB867B962BE39A /* LogMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogMapView.swift; sourceTree = "<group>"; };
+		D6B059129DAFE9CBFD405478 /* ClipRecordTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipRecordTests.swift; sourceTree = "<group>"; };
+		ED3593CD35B0133EF6394CA1 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		47AB4D934D60E21E84E8DB37 /* CrossCamTests */ = {
+			isa = PBXGroup;
+			children = (
+				D6B059129DAFE9CBFD405478 /* ClipRecordTests.swift */,
+				11BE0B8EE284B5E6B3DB284C /* SegmentManagerTests.swift */,
+			);
+			path = CrossCamTests;
+			sourceTree = "<group>";
+		};
+		53702794F0BC3D44042E5511 /* CrossCamUITests */ = {
+			isa = PBXGroup;
+			children = (
+				D35B776A274C50077E148CB7 /* CrossCamUITests.swift */,
+			);
+			path = CrossCamUITests;
+			sourceTree = "<group>";
+		};
+		95AB0660D1F66A0F59F61C2C /* CrossCam */ = {
+			isa = PBXGroup;
+			children = (
+				0A4CC60184A4E4B76CE01282 /* Assets.xcassets */,
+				98D74EB83AD35541F49E7EA0 /* CameraPreviewView.swift */,
+				A970E69D0FA5063981579D2A /* ClipRecord.swift */,
+				ED3593CD35B0133EF6394CA1 /* ContentView.swift */,
+				8F629D9339E03DB27522D184 /* CrossCamApp.swift */,
+				9F0D0B18C055FD916D54A865 /* Info.plist */,
+				AE62B64EAB452A21C84ACF35 /* LogListView.swift */,
+				D625D120A4AB867B962BE39A /* LogMapView.swift */,
+				C02FF35F53BB85E8A1478951 /* LogView.swift */,
+				5EDD94C7E4884F0E7FF40B28 /* MainRecordingView.swift */,
+				002987819764A60DD52463D8 /* RecordButtonView.swift */,
+				0125C2B9B2736E8A45F4BC9C /* RecordingActivity.swift */,
+				737FEEBF2B6A007D57E201FD /* RecordingEngine.swift */,
+				28D0516030500E7943869A3A /* SegmentManager.swift */,
+			);
+			path = CrossCam;
+			sourceTree = "<group>";
+		};
+		B909A29E8E0CE17F00E4062F /* CrossCamWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				28C5D09F5D9AEAF1176210CF /* CrossCamWidgetBundle.swift */,
+				CBAB297E9DF19425B01C47AA /* CrossCamWidgets.entitlements */,
+				567958B283E4287FB75D1425 /* RecordingLiveActivity.swift */,
+			);
+			path = CrossCamWidgets;
+			sourceTree = "<group>";
+		};
+		DB3743B263EF6AA06317690A = {
+			isa = PBXGroup;
+			children = (
+				95AB0660D1F66A0F59F61C2C /* CrossCam */,
+				47AB4D934D60E21E84E8DB37 /* CrossCamTests */,
+				53702794F0BC3D44042E5511 /* CrossCamUITests */,
+				B909A29E8E0CE17F00E4062F /* CrossCamWidgets */,
+				E647DBD8DF74BB2966F07D34 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E647DBD8DF74BB2966F07D34 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0ECCDD718FC656529918E648 /* CrossCam.app */,
+				A6DE16BEB058315BD91A437C /* CrossCamTests.xctest */,
+				D1FE59F6CB141CD5335D6DB7 /* CrossCamUITests.xctest */,
+				1A9F17B703E006029E0950E7 /* CrossCamWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		336415AF8A8BB7F18051F5BC /* CrossCamWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A6FE8FC48339345FD7E79CEA /* Build configuration list for PBXNativeTarget "CrossCamWidgets" */;
+			buildPhases = (
+				7E737EEAE99763782131AB3E /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CrossCamWidgets;
+			packageProductDependencies = (
+			);
+			productName = CrossCamWidgets;
+			productReference = 1A9F17B703E006029E0950E7 /* CrossCamWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		637FE244269EFE6032652EE6 /* CrossCam */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 449CC514ABDE9E162597B899 /* Build configuration list for PBXNativeTarget "CrossCam" */;
+			buildPhases = (
+				AA73AA4BD8C22EE9280E3E56 /* Sources */,
+				D06561D7E62C57CA29F5E741 /* Resources */,
+				6EAAAA19D01A0BBF2FD42B1B /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				913776FD0157DFF0F9850340 /* PBXTargetDependency */,
+			);
+			name = CrossCam;
+			packageProductDependencies = (
+			);
+			productName = CrossCam;
+			productReference = 0ECCDD718FC656529918E648 /* CrossCam.app */;
+			productType = "com.apple.product-type.application";
+		};
+		750CA86C86E065DCA017CA9F /* CrossCamTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1399363C7625DC9BE9D0EEFA /* Build configuration list for PBXNativeTarget "CrossCamTests" */;
+			buildPhases = (
+				1E4C73BACD652E5B55CA0408 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				36488644CD2449059611A55E /* PBXTargetDependency */,
+			);
+			name = CrossCamTests;
+			packageProductDependencies = (
+			);
+			productName = CrossCamTests;
+			productReference = A6DE16BEB058315BD91A437C /* CrossCamTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		B4DCABFB0992F21E3BD7FB3E /* CrossCamUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4E3B2B62482EA6DE617B23B6 /* Build configuration list for PBXNativeTarget "CrossCamUITests" */;
+			buildPhases = (
+				40221A29707355188FA6B924 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E91B9E2D82BF8A47A81D9684 /* PBXTargetDependency */,
+			);
+			name = CrossCamUITests;
+			packageProductDependencies = (
+			);
+			productName = CrossCamUITests;
+			productReference = D1FE59F6CB141CD5335D6DB7 /* CrossCamUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		DEC43F7ED007FD5E8061ADEA /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2630;
+				TargetAttributes = {
+					336415AF8A8BB7F18051F5BC = {
+						DevelopmentTeam = 8K6BL9H62U;
+						ProvisioningStyle = Automatic;
+					};
+					637FE244269EFE6032652EE6 = {
+						DevelopmentTeam = 8K6BL9H62U;
+						ProvisioningStyle = Automatic;
+					};
+					750CA86C86E065DCA017CA9F = {
+						DevelopmentTeam = 8K6BL9H62U;
+						ProvisioningStyle = Automatic;
+					};
+					B4DCABFB0992F21E3BD7FB3E = {
+						DevelopmentTeam = 8K6BL9H62U;
+						ProvisioningStyle = Automatic;
+						TestTargetID = 637FE244269EFE6032652EE6;
+					};
+				};
+			};
+			buildConfigurationList = FC8FEE170E92C356F8CE8FBB /* Build configuration list for PBXProject "CrossCam" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = DB3743B263EF6AA06317690A;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = E647DBD8DF74BB2966F07D34 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				637FE244269EFE6032652EE6 /* CrossCam */,
+				750CA86C86E065DCA017CA9F /* CrossCamTests */,
+				B4DCABFB0992F21E3BD7FB3E /* CrossCamUITests */,
+				336415AF8A8BB7F18051F5BC /* CrossCamWidgets */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D06561D7E62C57CA29F5E741 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				19D241D22B226B792AACAEAC /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1E4C73BACD652E5B55CA0408 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				12A34722C4DB5976CB4116A4 /* ClipRecordTests.swift in Sources */,
+				4D0A0DAB1CB72DEFD2686455 /* SegmentManagerTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		40221A29707355188FA6B924 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				12F2D95BDC0C251517DECAAD /* CrossCamUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7E737EEAE99763782131AB3E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8EF595B31B933A5D85C907D6 /* CrossCamWidgetBundle.swift in Sources */,
+				62E924126DD1C4AFB17FCA5F /* RecordingActivity.swift in Sources */,
+				D011DAFD3DD77DBDE430372F /* RecordingLiveActivity.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA73AA4BD8C22EE9280E3E56 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E2B19A722819E0750B6E6715 /* CameraPreviewView.swift in Sources */,
+				8E2ED73BB0DC2B3876483DCB /* ClipRecord.swift in Sources */,
+				BF077B2AA9ACB180CFDBC191 /* ContentView.swift in Sources */,
+				88CF09ED6957D9106B2D5F1C /* CrossCamApp.swift in Sources */,
+				22E6A6E6AA00D4CD1F3E81AF /* LogListView.swift in Sources */,
+				4BAA569C9FD5B18D741CA5FD /* LogMapView.swift in Sources */,
+				4E9CC824D8C669916A312B1F /* LogView.swift in Sources */,
+				7375569E2938809A2B436552 /* MainRecordingView.swift in Sources */,
+				8C800EE7EC524822F6C7713F /* RecordButtonView.swift in Sources */,
+				7CDD26546300DE9929C40D9D /* RecordingActivity.swift in Sources */,
+				83F9FA5E884DABAFDBBA8E33 /* RecordingEngine.swift in Sources */,
+				348C9FD023A86E96321B20C0 /* SegmentManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		36488644CD2449059611A55E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 637FE244269EFE6032652EE6 /* CrossCam */;
+			targetProxy = 91827A3E3241E693E544F12D /* PBXContainerItemProxy */;
+		};
+		913776FD0157DFF0F9850340 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 336415AF8A8BB7F18051F5BC /* CrossCamWidgets */;
+			targetProxy = 57AA4F81C2EF5AB614AF83CA /* PBXContainerItemProxy */;
+		};
+		E91B9E2D82BF8A47A81D9684 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 637FE244269EFE6032652EE6 /* CrossCam */;
+			targetProxy = 6585EFB2E7A42DBA4608864F /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		274FECD71101737921712AC6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CrossCamWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../../Frameworks @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.crosscam.app.widgets;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		34C51E045FAD5F0495497607 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = CrossCam/CrossCam.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CrossCam/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.crosscam.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		4F4192BD58854B18D9C9DEDD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.crosscam.app.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = CrossCam;
+			};
+			name = Debug;
+		};
+		52B7FB2E04276A6C1EF41C79 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_ENTITLEMENTS = CrossCam/CrossCam.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 8K6BL9H62U;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_FILE = CrossCam/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_INTERFACE_ORIENTATIONS = UIInterfaceOrientationPortrait;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		63598D1F7B57108330EF6CCC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.crosscam.app.tests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CrossCam.app/CrossCam";
+			};
+			name = Debug;
+		};
+		71729A714E52A99DED5B99F9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = CrossCam/CrossCam.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CrossCam/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.crosscam.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		93DBB95EAE2FDCCBF1166E9B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_ENTITLEMENTS = CrossCam/CrossCam.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 8K6BL9H62U;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_FILE = CrossCam/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_INTERFACE_ORIENTATIONS = UIInterfaceOrientationPortrait;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		DD20409F64BF3E0A5DF3A967 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.crosscam.app.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = CrossCam;
+			};
+			name = Release;
+		};
+		EFD869564C9890F79650C2C8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.crosscam.app.tests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CrossCam.app/CrossCam";
+			};
+			name = Release;
+		};
+		FA54F04A2F64675B0C313AEB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CrossCamWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../../Frameworks @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.crosscam.app.widgets;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1399363C7625DC9BE9D0EEFA /* Build configuration list for PBXNativeTarget "CrossCamTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				63598D1F7B57108330EF6CCC /* Debug */,
+				EFD869564C9890F79650C2C8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		449CC514ABDE9E162597B899 /* Build configuration list for PBXNativeTarget "CrossCam" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				34C51E045FAD5F0495497607 /* Debug */,
+				71729A714E52A99DED5B99F9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		4E3B2B62482EA6DE617B23B6 /* Build configuration list for PBXNativeTarget "CrossCamUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4F4192BD58854B18D9C9DEDD /* Debug */,
+				DD20409F64BF3E0A5DF3A967 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A6FE8FC48339345FD7E79CEA /* Build configuration list for PBXNativeTarget "CrossCamWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				274FECD71101737921712AC6 /* Debug */,
+				FA54F04A2F64675B0C313AEB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FC8FEE170E92C356F8CE8FBB /* Build configuration list for PBXProject "CrossCam" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				93DBB95EAE2FDCCBF1166E9B /* Debug */,
+				52B7FB2E04276A6C1EF41C79 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = DEC43F7ED007FD5E8061ADEA /* Project object */;
+}
