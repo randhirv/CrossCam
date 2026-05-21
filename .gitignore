@@ -1,0 +1,53 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Xcode — user-specific
+*.xcuserstate
+xcuserdata/
+*.xcworkspace/xcuserdata/
+DerivedData/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# SPM
+.build/
+.swiftpm/
+SourcePackages/
+
+# CocoaPods (not used, but guard against accidental add)
+Pods/
+# Ignore standalone .xcworkspace files (CocoaPods/SPM generated) but NOT the
+# project.xcworkspace that lives inside the .xcodeproj bundle itself.
+/*.xcworkspace
+
+# Build artifacts
+build/
+*.o
+*.d
+
+# Playground notebooks
+timeline.xctimeline
+playground.xcworkspace
+
+# fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output
+
+# Environment / secrets
+.env
+.env.*
+*.pem
+Secrets.swift
+
+# Unrelated project plans (stored here but belong to other workstreams)
+plans/mdpp-*.md
+plans/medicare-*.md
+plans/readwise-*.md
+plans/mockups/
