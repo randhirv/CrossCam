@@ -2,6 +2,7 @@ import SwiftUI
 import SwiftData
 import Photos
 import AVFoundation
+import AVKit
 
 /// Sortable list of recorded clips.
 struct LogListView: View {
@@ -59,9 +60,17 @@ struct LogListView: View {
 struct ClipRowView: View {
     let clip: ClipRecord
 
+    // ISSUE-042: Previously UIActivityViewController (share sheet) was used, which never
+    // worked because PHAsset.fetchAssets() always returns empty under .addOnly authorization.
+    // Fix: request .readWrite authorization and play inline with AVKit.VideoPlayer.
+    @State private var playbackItem: VideoPlaybackItem?
+    @State private var showNotFoundAlert = false
+    @State private var showPermissionAlert = false
+    @State private var isLoading = false
+
     var body: some View {
         Button {
-            openInPhotos()
+            fetchAndPlay()
         } label: {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
@@ -75,15 +84,43 @@ struct ClipRowView: View {
 
                 Spacer()
 
-                Text(formatDuration(clip.duration))
-                    .font(.system(.body, design: .monospaced))
-                    .foregroundStyle(.secondary)
+                if isLoading {
+                    ProgressView()
+                        .scaleEffect(0.8)
+                } else {
+                    Text(formatDuration(clip.duration))
+                        .font(.system(.body, design: .monospaced))
+                        .foregroundStyle(.secondary)
 
-                Image(systemName: "chevron.right")
-                    .font(.caption)
-                    .foregroundStyle(.tertiary)
+                    Image(systemName: "chevron.right")
+                        .font(.caption)
+                        .foregroundStyle(.tertiary)
+                }
             }
             .padding(.vertical, 4)
+        }
+        .sheet(item: $playbackItem) { item in
+            ClipPlayerView(item: item)
+        }
+        // Clip was deleted from the Photos library
+        .alert("Clip Not Found", isPresented: $showNotFoundAlert) {
+            Button("Open CrossCam Clips in Photos") {
+                openCrossCamInPhotos()
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("This clip may have been deleted from your Photos library.")
+        }
+        // User previously denied full library access
+        .alert("Photos Access Needed", isPresented: $showPermissionAlert) {
+            Button("Open Settings") {
+                if let url = URL(string: UIApplication.openSettingsURLString) {
+                    UIApplication.shared.open(url)
+                }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("CrossCam needs full Photos access to replay clips. Enable it in Settings → Privacy → Photos → CrossCam.")
         }
     }
 
@@ -93,34 +130,109 @@ struct ClipRowView: View {
         return String(format: "%d:%02d", minutes, seconds)
     }
 
-    // ISSUE-028: Look up the specific PHAsset by localIdentifier so we can share the
-    // exact clip rather than silently navigating to the Photos root.
-    private func openInPhotos() {
-        guard !clip.photoLibraryID.isEmpty else { return }
-        let assets = PHAsset.fetchAssets(withLocalIdentifiers: [clip.photoLibraryID], options: nil)
-        guard let asset = assets.firstObject else {
-            // Asset not found (e.g. deleted from Photos) — fall back to Photos root
-            // with a toast so the user understands why.
-            if let url = URL(string: "photos-redirect://") {
-                UIApplication.shared.open(url)
+    private func fetchAndPlay() {
+        let status = PHPhotoLibrary.authorizationStatus(for: .readWrite)
+        switch status {
+        case .authorized, .limited:
+            performFetch()
+        case .notDetermined:
+            PHPhotoLibrary.requestAuthorization(for: .readWrite) { newStatus in
+                DispatchQueue.main.async {
+                    if newStatus == .authorized || newStatus == .limited {
+                        self.performFetch()
+                    } else {
+                        self.showPermissionAlert = true
+                    }
+                }
             }
+        default:
+            showPermissionAlert = true
+        }
+    }
+
+    private func performFetch() {
+        guard !clip.photoLibraryID.isEmpty else {
+            showNotFoundAlert = true
             return
         }
-        // Request the underlying file URL and present a share sheet for the specific clip.
+        isLoading = true
+        let assets = PHAsset.fetchAssets(withLocalIdentifiers: [clip.photoLibraryID], options: nil)
+        guard let asset = assets.firstObject else {
+            isLoading = false
+            showNotFoundAlert = true
+            return
+        }
         let options = PHVideoRequestOptions()
         options.isNetworkAccessAllowed = true
+        options.deliveryMode = .automatic
         PHImageManager.default().requestAVAsset(forVideo: asset, options: options) { avAsset, _, _ in
-            guard let urlAsset = avAsset as? AVURLAsset else { return }
             DispatchQueue.main.async {
-                let controller = UIActivityViewController(
-                    activityItems: [urlAsset.url],
-                    applicationActivities: nil
-                )
-                UIApplication.shared.connectedScenes
-                    .compactMap { $0 as? UIWindowScene }
-                    .first?.windows.first?.rootViewController?
-                    .present(controller, animated: true)
+                self.isLoading = false
+                guard let urlAsset = avAsset as? AVURLAsset else {
+                    self.showNotFoundAlert = true
+                    return
+                }
+                self.playbackItem = VideoPlaybackItem(url: urlAsset.url)
             }
+        }
+    }
+
+    /// Open the Photos app. Best-effort: attempt to deep-link to a CrossCam album
+    /// if one exists; fall back to Photos root.
+    private func openCrossCamInPhotos() {
+        // Search for a CrossCam album
+        let collections = PHAssetCollection.fetchAssetCollections(
+            with: .album, subtype: .albumRegular, options: nil
+        )
+        var crossCamCollection: PHAssetCollection?
+        collections.enumerateObjects { collection, _, stop in
+            if collection.localizedTitle == "CrossCam" {
+                crossCamCollection = collection
+                stop.pointee = true
+            }
+        }
+        // photos-redirect:// opens Photos; no public URL scheme exists to deep-link
+        // to a specific album, so we open the app root regardless.
+        _ = crossCamCollection // reserved for future album deep-link support
+        if let url = URL(string: "photos-redirect://") {
+            UIApplication.shared.open(url)
+        }
+    }
+}
+
+// MARK: - Shared playback types (used by LogListView + LogMapView)
+
+/// Identifiable wrapper so VideoPlaybackItem can drive a .sheet(item:).
+struct VideoPlaybackItem: Identifiable {
+    let id = UUID()
+    let url: URL
+}
+
+/// Full-screen inline video player presented as a modal sheet.
+struct ClipPlayerView: View {
+    let item: VideoPlaybackItem
+    @State private var player: AVPlayer?
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            VideoPlayer(player: player)
+                .ignoresSafeArea(edges: .bottom)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button("Done") { dismiss() }
+                    }
+                }
+        }
+        .onAppear {
+            let p = AVPlayer(url: item.url)
+            player = p
+            p.play()
+        }
+        .onDisappear {
+            player?.pause()
+            player = nil
         }
     }
 }

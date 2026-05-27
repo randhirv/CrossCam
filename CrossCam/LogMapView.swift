@@ -3,6 +3,7 @@ import SwiftData
 import MapKit
 import Photos
 import AVFoundation
+import AVKit
 
 /// Map view showing pins at clip recording locations.
 struct LogMapView: View {
@@ -39,10 +40,16 @@ struct LogMapView: View {
     }
 }
 
-/// Bottom sheet showing clip details with "Open in Photos" action.
+/// Bottom sheet showing clip details with inline playback.
 struct ClipDetailSheet: View {
     let clip: ClipRecord
     @Environment(\.dismiss) private var dismiss
+
+    // ISSUE-042: Same fix as ClipRowView — request .readWrite auth, play inline.
+    @State private var playbackItem: VideoPlaybackItem?
+    @State private var showNotFoundAlert = false
+    @State private var showPermissionAlert = false
+    @State private var isLoading = false
 
     var body: some View {
         VStack(spacing: 16) {
@@ -69,15 +76,44 @@ struct ClipDetailSheet: View {
             .foregroundStyle(.secondary)
 
             Button {
-                openInPhotos(clip: clip)
+                fetchAndPlay()
             } label: {
-                Label("Open in Photos", systemImage: "photo")
-                    .frame(maxWidth: .infinity)
+                if isLoading {
+                    ProgressView()
+                        .frame(maxWidth: .infinity)
+                } else {
+                    Label("Play Clip", systemImage: "play.circle.fill")
+                        .frame(maxWidth: .infinity)
+                }
             }
             .buttonStyle(.borderedProminent)
             .tint(.blue)
+            .disabled(isLoading)
         }
         .padding(24)
+        .sheet(item: $playbackItem) { item in
+            ClipPlayerView(item: item)
+        }
+        .alert("Clip Not Found", isPresented: $showNotFoundAlert) {
+            Button("Open Photos") {
+                if let url = URL(string: "photos-redirect://") {
+                    UIApplication.shared.open(url)
+                }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("This clip may have been deleted from your Photos library.")
+        }
+        .alert("Photos Access Needed", isPresented: $showPermissionAlert) {
+            Button("Open Settings") {
+                if let url = URL(string: UIApplication.openSettingsURLString) {
+                    UIApplication.shared.open(url)
+                }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("CrossCam needs full Photos access to replay clips. Enable it in Settings → Privacy → Photos → CrossCam.")
+        }
     }
 
     private func formatDuration(_ interval: TimeInterval) -> String {
@@ -86,33 +122,49 @@ struct ClipDetailSheet: View {
         return String(format: "%d:%02d", minutes, seconds)
     }
 
-    // ISSUE-028: Look up the specific PHAsset by localIdentifier so we can share the
-    // exact clip rather than silently navigating to the Photos root.
-    private func openInPhotos(clip: ClipRecord) {
-        guard !clip.photoLibraryID.isEmpty else { return }
-        let assets = PHAsset.fetchAssets(withLocalIdentifiers: [clip.photoLibraryID], options: nil)
-        guard let asset = assets.firstObject else {
-            // Asset not found (e.g. deleted from Photos) — fall back to Photos root
-            // with a toast so the user understands why.
-            if let url = URL(string: "photos-redirect://") {
-                UIApplication.shared.open(url)
+    private func fetchAndPlay() {
+        let status = PHPhotoLibrary.authorizationStatus(for: .readWrite)
+        switch status {
+        case .authorized, .limited:
+            performFetch()
+        case .notDetermined:
+            PHPhotoLibrary.requestAuthorization(for: .readWrite) { newStatus in
+                DispatchQueue.main.async {
+                    if newStatus == .authorized || newStatus == .limited {
+                        self.performFetch()
+                    } else {
+                        self.showPermissionAlert = true
+                    }
+                }
             }
+        default:
+            showPermissionAlert = true
+        }
+    }
+
+    private func performFetch() {
+        guard !clip.photoLibraryID.isEmpty else {
+            showNotFoundAlert = true
             return
         }
-        // Request the underlying file URL and present a share sheet for the specific clip.
+        isLoading = true
+        let assets = PHAsset.fetchAssets(withLocalIdentifiers: [clip.photoLibraryID], options: nil)
+        guard let asset = assets.firstObject else {
+            isLoading = false
+            showNotFoundAlert = true
+            return
+        }
         let options = PHVideoRequestOptions()
         options.isNetworkAccessAllowed = true
+        options.deliveryMode = .automatic
         PHImageManager.default().requestAVAsset(forVideo: asset, options: options) { avAsset, _, _ in
-            guard let urlAsset = avAsset as? AVURLAsset else { return }
             DispatchQueue.main.async {
-                let controller = UIActivityViewController(
-                    activityItems: [urlAsset.url],
-                    applicationActivities: nil
-                )
-                UIApplication.shared.connectedScenes
-                    .compactMap { $0 as? UIWindowScene }
-                    .first?.windows.first?.rootViewController?
-                    .present(controller, animated: true)
+                self.isLoading = false
+                guard let urlAsset = avAsset as? AVURLAsset else {
+                    self.showNotFoundAlert = true
+                    return
+                }
+                self.playbackItem = VideoPlaybackItem(url: urlAsset.url)
             }
         }
     }
