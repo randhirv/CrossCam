@@ -37,6 +37,8 @@
 	<string>CrossCam records audio alongside video for complete safety documentation.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>CrossCam saves recorded clips to your Camera Roll.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>CrossCam reads back clips you've recorded so you can replay them in the app.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>UIBackgroundModes</key>
